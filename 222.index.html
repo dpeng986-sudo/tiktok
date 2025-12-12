@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kenji | 資産家 - Official Portal</title>
+    <meta name="description" content="趣味を資産に変える。TCGコレクションと次世代資産運用、FIRE生活への招待。">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kenji | 資産家 - Official Portal">
+    <meta property="og:description" content="NFTに頼らない、堅実な現物資産運用とTCGコレクションの世界へ。">
+    <meta property="og:image" content="https://i.postimg.cc/tTQP2KNc/IMG-20251208-205216-914-edit-157824376028521-(2).png">
+
+    <style>
+        /* --- Kenji's Asset Terminal - Binance Crypto Style --- */
+        :root {
+            /* 🟡 幣安核心配色 */
+            --bg-color: #181A20;       /* 幣安深空灰背景 */
+            --card-bg: #2B3139;        /* 卡片層級灰 (稍微亮一點) */
+            --text-main: #EAECEF;      /* 幣安白 (不是純白，護眼) */
+            --text-sub: #848E9C;       /* 幣安副文本灰 */
+            --accent: #FCD535;         /* 幣安品牌黃 (Tech Yellow) */
+            --hover-bg: #353A42;       /* 懸停高亮色 */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Binance Plex", "Roboto", "Helvetica Neue", sans-serif;
+            
+            /* 背景：幣安深灰 + 頂部微弱的黃色聚光燈效果 */
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 0%, rgba(252, 213, 53, 0.08) 0%, transparent 60%);
+            background-attachment: fixed;
+
+            color: var(--text-main);
+            display: flex; justify-content: center; min-height: 100vh; padding: 50px 20px;
+        }
+        .container { width: 100%; max-width: 500px; text-align: center; }
+
+        /* Profile Section */
+        .profile-section { margin-bottom: 45px; }
+        .avatar-container {
+            width: 110px; height: 110px; margin: 0 auto 18px; position: relative;
+        }
+        .avatar-link {
+            display: block; width: 100%; height: 100%; cursor: pointer; transition: transform 0.2s ease; border-radius: 50%;
+        }
+        .avatar-link:hover, .avatar-link:active {
+            transform: scale(0.96);
+        }
+        .avatar {
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+            /* 幣安黃邊框 */
+            border: 3px solid var(--accent);
+            /* 更乾淨的黃色光暈 */
+            box-shadow: 0 0 20px rgba(252, 213, 53, 0.15);
+        }
+        .name { font-size: 24px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px; color: var(--text-main); }
+        .bio { font-size: 14px; color: var(--text-sub); line-height: 1.7; font-weight: 400; }
+
+        /* Links Section */
+        .links-section { display: flex; flex-direction: column; gap: 18px; }
+        
+        /* 標題：改為更扁平的科技感樣式 */
+        .section-title {
+            color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 1px;
+            text-transform: uppercase; margin: 30px 0 8px 0; opacity: 1;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center;
+        }
+        /* 線條改為純色，更硬朗 */
+        .section-title::before {
+            content: ''; flex: 1; height: 1px; background-color: #474D57; margin-right: 15px;
+        }
+        .section-title::after {
+            content: ''; flex: 1; height: 1px; background-color: #474D57; margin-left: 15px;
+        }
+
+        /* Link Cards - 幣安卡片風格 */
+        .link-card {
+            background-color: var(--card-bg);
+            padding: 24px 28px;
+            border-radius: 12px; /* 稍微方一點的圓角，更像交易所APP */
+            text-decoration: none; transition: all 0.2s ease;
+            /* 移除邊框，使用純色塊，更現代 */
+            border: none;
+            display: flex; align-items: center; justify-content: space-between;
+            /* 微弱的陰影 */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .link-card:active, .link-card:hover {
+            transform: translateY(-2px); 
+            background-color: var(--hover-bg); /* 懸停變亮 */
+            /* 懸停時添加黃色光澤 */
+            box-shadow: 0 4px 15px rgba(252, 213, 53, 0.05);
+        }
+        .link-content {
+            text-align: center; flex: 1; padding-left: 24px; 
+        }
+        .link-title { display: block; color: var(--text-main); font-size: 17px; font-weight: 600; margin-bottom: 6px; line-height: 1.4; }
+        .link-sub { display: block; color: var(--text-sub); font-size: 13px; line-height: 1.4; }
+        
+        /* 這裡的副標題高亮改為幣安黃 */
+        .highlight-sub { color: #EAECEF; font-weight: 500; }
+        
+        /* 箭頭 */
+        .icon-arrow { color: var(--text-sub); font-size: 20px; transition: color 0.2s; }
+        .link-card:hover .icon-arrow { color: var(--accent); }
+
+        /* Footer */
+        .footer { margin-top: 70px; font-size: 11px; color: var(--text-sub); letter-spacing: 1px; text-transform: uppercase; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="profile-section">
+            <div class="avatar-container">
+                <a href="https://line.me/ti/p/sXZBm2c9xR" target="_blank" class="avatar-link">
+                    <img src="https://i.postimg.cc/tTQP2KNc/IMG-20251208-205216-914-edit-157824376028521-(2).png" alt="Kenji" class="avatar">
+                </a>
+            </div>
+            <h1 class="name">Kenji | 資産家</h1>
+            <p class="bio">
+                趣味を資産に変える。<br>
+                TCGコレクション / 次世代資産運用 / FIRE生活
+            </p>
+        </div>
+
+        <div class="links-section">
+            
+            <div class="section-title">SERVICE - 買取・査定</div>
+            <a href="https://line.me/ti/p/sXZBm2c9xR" class="link-card" target="_blank">
+                <div class="link-content">
+                    <span class="link-title">📦 【公式】トレカ買取・査定窓口</span>
+                    <span class="link-sub">PSA10 / 未開封BOX / 高額カード即金対応</span>
+                </div>
+                <span class="icon-arrow">→</span>
+            </a>
+
+            <div class="section-title">METHOD - 資産構築論</div>
+            <a href="https://note.com/alert_yeti/n/nb081e0cbb271" class="link-card" target="_blank">
+                <div class="link-content">
+                    <span class="link-title">📘 【無料】「カード購入資金」を自動で作る裏ワザ</span>
+                    <span class="link-sub highlight-sub">NFTに頼らない、堅実な「現物資産」運用術</span>
+                </div>
+                <span class="icon-arrow">→</span>
+            </a>
+
+            <div class="section-title">PRIVATE - 個別相談</div>
+            <a href="https://line.me/ti/p/sXZBm2c9xR" class="link-card" target="_blank">
+                <div class="link-content">
+                    <span class="link-title">🥂 Kenji’s Private Concierge (個別相談)</span>
+                    <span class="link-sub">資産形成の専属担当をアサイン / 完全予約制</span>
+                </div>
+                <span class="icon-arrow">→</span>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            © 2024 Kenji's Asset Terminal. <br> Private Portfolio.
+        </div>
+    </div>
+
+</body>
+</html>
